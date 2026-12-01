@@ -87,7 +87,8 @@
    * 4. Tillstånd och flöde                                              *
    * ------------------------------------------------------------------ */
   var RUNDA = 8;
-  var S = { skärm: "start", niva: 1, runda: 1, item: 0, svarRätt: 0, stjärnor: 0, felförsök: 0, p: null, klar: false };
+  var S = { skärm: "start", niva: 1, runda: 1, item: 0, svarRätt: 0, stjärnor: 0, felförsök: 0, p: null, klar: false,
+    förstaRätt: 0, förstaFörsök: true };  /* för round_done: rätt på första försöket */
   var elMattor = document.getElementById("mattor");
 
   function ritaPrickar() {
@@ -122,7 +123,7 @@
 
   function nyPussel() {
     S.p = bygg(S.niva);
-    S.klar = false; S.felförsök = 0;
+    S.klar = false; S.felförsök = 0; S.förstaFörsök = true;
     ritaMattor(); ritaPrickar();
   }
 
@@ -130,7 +131,7 @@
     if (S.skärm !== "spel" || S.klar) return;
     var m = elMattor.querySelector('.mat[data-sida="' + sida + '"]');
     if (sida === S.p.mest) {
-      S.klar = true; S.item++; S.svarRätt++; S.stjärnor++;
+      S.klar = true; S.item++; S.svarRätt++; S.stjärnor++; if (S.förstaFörsök) S.förstaRätt++;
       if (m) m.classList.add("rätt");
       visaTal(); ritaStjärnor(); ritaPrickar();
       ljud(660, 0.12, "sine");
@@ -142,7 +143,7 @@
         else { nyPussel(); kottenByt("glad"); }
       }, 850);
     } else {
-      S.felförsök++;
+      S.felförsök++; S.förstaFörsök = false;
       ljud(240, 0.14, "triangle");
       if (m) { m.classList.add("fel"); setTimeout(function () { m.classList.remove("fel"); }, 420); }
       kottenByt("funderar");
@@ -160,7 +161,7 @@
 
   function rundaKlar() {
     S.skärm = "överlägg";
-    var procent = Math.round(100 * S.svarRätt / RUNDA);
+    var procent = Math.round(100 * S.förstaRätt / RUNDA);
     spår("round_done", procent);
     säg("Rundan är klar. " + S.svarRätt + " av " + RUNDA + " rätt.");
     var stegUpp = S.svarRätt >= 6 && S.niva < 3;
@@ -188,7 +189,7 @@
   }
 
   function startaRunda(niva) {
-    S.niva = niva; S.skärm = "spel"; S.item = 0; S.svarRätt = 0; S.felförsök = 0;
+    S.niva = niva; S.skärm = "spel"; S.item = 0; S.svarRätt = 0; S.felförsök = 0; S.förstaRätt = 0;
     document.getElementById("startskarm").hidden = true;
     document.getElementById("spel").hidden = false;
     document.getElementById("overlay").hidden = true;
@@ -205,6 +206,7 @@
     if (r) r.classList.add("visa");
     visaTal();
     säg("Den som lyser har flest.");
+    S.förstaFörsök = false;
     spår("hint"); kottenByt("tanker");
   }
 
