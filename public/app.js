@@ -9,9 +9,10 @@
    * ------------------------------------------------------------------ */
   function enKotte(x, y) { /* en nöt i rutan 20x24 */
     return '<g transform="translate(' + x + ',' + y + ')">' +
-      '<ellipse cx="10" cy="15" rx="7" ry="7.4" fill="#d8a266"/>' +
-      '<path d="M2 9 q8 -4 16 0 v-2 q-8 -3 -16 0 z" fill="#8a5f36"/>' +
-      '<rect x="9" y="2.5" width="2.4" height="4" rx="1.2" fill="#6f4a28"/>' +
+      '<path d="M3.6 10 C3.6 16 6 20.5 10 22.6 C14 20.5 16.4 16 16.4 10 Z" fill="#d8a266"/>' +
+      '<path d="M2.2 11 C2.2 6.4 5.6 4 10 4 C14.4 4 17.8 6.4 17.8 11 Z" fill="#8a5f36"/>' +
+      '<path d="M5 8.4 h10 M6.4 6.2 h7.2" stroke="#a67a4e" stroke-width="0.9" stroke-linecap="round"/>' +
+      '<rect x="9" y="1.2" width="2.2" height="3.6" rx="1.1" fill="#6f4a28"/>' +
       '</g>';
   }
   function nötSvg(n) {
